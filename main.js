@@ -1,7 +1,11 @@
 import { Player } from './player.js'
+import { InputHandler } from './input.js'
 
-    export const canvas = document.querySelector("#canvas1")
-    const ctx = canvas.getContext('2d')
+export const canvas = document.querySelector("#canvas1")
+const ctx = canvas.getContext('2d')
+
+window.addEventListener('load', function () {
+
     canvas.width = 500
     canvas.height = 500
 
@@ -10,12 +14,13 @@ import { Player } from './player.js'
             this.width = width;
             this.height = height
             this.player = new Player(this)
+            this.input = new InputHandler()
         }
-        update(){
-
+        update() {
+            this.player.update(this.input.keys)
         }
 
-        draw(context){
+        draw(context) {
             this.player.draw(context)
         }
     }
@@ -23,8 +28,13 @@ import { Player } from './player.js'
     const game = new Game(canvas.width, canvas.height)
     console.log(game)
 
-    function animate(){
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        game.update()
         game.draw(ctx)
         requestAnimationFrame(animate)
     }
     animate()
+}
+)
+

@@ -9,11 +9,11 @@ export class Player {
         this.y = (canvas.height / 2) - (this.height / 2)
     }
     update(){
-
+        
     }
 
-    draw(getContext){
-        getContext.fillStyle = 'lime'
-        getContext.fillRect(this.x, this.y, this.width, this.height)
+    draw(context){
+        context.fillStyle = 'lime'
+        context.fillRect(this.x, this.y, this.width, this.height)
     }
 }
