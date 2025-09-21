@@ -13,20 +13,30 @@ export class Player {
         this.image = document.querySelector("#player")
         this.frameX = 0
         this.frameY = 0
+        this.maxFrame = 7
+        this.fps = 3
+        this.frameInterval = 1000 / this.fps
+        this.frameTimer = 0
         this.states = [new Idle(this)]
         this.currentState = this.states[0]
         this.currentState.enter()
     }
-    update(input){
+    update(input, deltaTime){
         this.currentState.handleInput(input)
+        if (this.frameTimer > this.frameInterval) {
+            this.frameTimer = 0
+            if (this.frameX < this.maxFrame) this.frameX++
+            else this.frameX = 0
+        } else {
+            this.frameTimer += deltaTime
+        }
     }
 
     draw(context){
-        context.fillStyle = cubeColor
         context.drawImage(this.image, this.frameX * this.width, this.frameY * this.height, this.width, this.height, this.x, this.y, this.width, this.height)
     }
     setState(state) {
         this.currentState = this.states[state]
-        this.currentState.enter
+        this.currentState.enter()
     }
 }

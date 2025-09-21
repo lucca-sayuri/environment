@@ -1,7 +1,8 @@
 const states = {
-    SITTING: 0,
-    RUNNING: 1,
-    JUMPING: 2,
+    IDLE: 0,
+    ATTACK_L: 1,
+    ATTACK_R: 2,
+    HURT: 3
 }
 
 class State {
